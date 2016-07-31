@@ -20,7 +20,8 @@ import           CLaSH.Util
 import qualified CLaSH.Sized.Internal.BitVector as CSIB
 
 -- The goal of this project is to create a easy to modify Beta
-import qualified Arith as Arith
+import qualified Arith
+import qualified Compare
 import Types
 
 alu :: BitVector 6 -> Word32 -> Word32 -> Word32
@@ -28,19 +29,8 @@ alu fn a b =
   let afn = slice d0 d0 fn
       Arith s z v n = Arith.arith (afn, a, b) -- a + b
   in case slice d5 d4 fn of
-    -- compares
-    0 -> case slice d2 d0 fn of
-      -- CMPEQ          
-      3 -> if a == b then 1 else  0 
-      -- CMPLT
-      5 -> if a < b then 1 else 0
-      -- CMPLE
-      7 -> if a <= b then 1 else 0
-      _ -> 0xC0DE0001
-      
-    -- adder
-    1 -> s
-
+    0 -> Compare.cmp (slice d2 d1 fn) z v n
+    1 -> s -- arith
     -- bool
     2 ->  case slice d3 d0 fn of
       -- 101000 AND Y[i] = A[i] · B[i]
@@ -76,7 +66,7 @@ test_alu testNum fn a b y = do
 alu_test :: IO ()
 alu_test = do
   -- 100000 LLH //   1: fn=F0000, a=0xff00ff00, b=0xffff0000, y=0x00000000
-  -- test_alu 1 0b100000 0xff00ff00 0xffff0000 (0x00000000, 0, 0, 1)
+  -- test_alu 1 0b100000 0xff00ff00 0xffff0000 0x00000000
   -- 100001 LLH //   2: fn=F0001, a=0xff00ff00, b=0xffff0000, y=0x000000ff  
   -- test_alu 2 0b100001 0xff00ff00 0xffff0000 (0x000000ff, 0, 0, 1)
 
