@@ -1,0 +1,333 @@
+
+PVI PA050XU6 Basic Information
+
+            Panel Brand :           PVI
+            Panel Model :           PA050XU6
+             Panel Type :           a-Si TFT-LCD , Panel 
+                                      * Video Door Phone
+            Application :             * Digital Photo Frame
+                                      * Portable DVD Player
+       Operating Temperature :      -20 ~ 70 °C
+        Storage Temperature :       -30 ~ 80 °C
+                RoHS :              RoHS Compliance
+                                      * Antiglare Sureface
+          Specific Feature :          * Landscape type
+                                      * White LED Backlight
+                                      * U/D,L/R Reverse
+              Remarks :             Compatible with NTSC & PAL system
+
+                                                               *  Back to Top
+
+     * [IMG]Add to Favorites
+     * [IMG]E-mail to Friend
+     * [IMG]Book Stock Alert
+     * [IMG]Book RFQ Alert
+     * [IMG]Add to Compare
+     * [IMG]North American Sales
+
+PVI PA050XU6 Mechanical Features
+
+          Panel Size :         5.0 inch
+        Dot Resolution :       320(RGB)×234
+      Pixel Configuration :    RGB Vertical Stripe
+         Pixel Density :       79 PPI
+         Aspect Ratio :        7:5 (H:V)
+          Form Factor :        Flat Rectangle Display
+           Dot Pitch :         0.1070×0.3185 mm (H×V)
+          Pixel Pitch :        0.3210×0.3185 mm (H×V)
+            Weight :           116±5g
+            Surface :          Antiglare Glare = Glossy Antiglare = Matte
+          Active Area :        102.72×74.53 mm (H×V)
+          Bezel Area :         106.7×78.5 mm (H×V)
+       Outline Dimension :     119.3×91.4 mm (H×V)
+         Outline Depth :       7.5±0.3 mm
+     Landscape or Portrait :   Landscape type
+          Touch Panel :        Without
+
+                                                               *  Back to Top
+
+     * [IMG]Add to Favorites
+     * [IMG]E-mail to Friend
+     * [IMG]Book Stock Alert
+     * [IMG]Book RFQ Alert
+     * [IMG]Add to Compare
+     * [IMG]North American Sales
+
+PVI PA050XU6 Optical Features
+
+                            TN, Normally White, Transmissive [Panelook
+                            copyright, copy is strictly prohibited] IPS
+        Display Mode :      Family: AAS, ADS, AHVA, FFS, IPS, New Mode2, PLS,
+                            SFT, Vistarich VA Family: ASV, HVA, MVA, PVA,
+                            SVA, UV²A, VA
+         Brightness :       250 cd/m² (Typ.)
+       Contrast Ratio :     400 : 1 (Typ.) (Transmissive)
+       Display Color :      Full color ()
+       Response Time :      15/30 (Typ.)(Tr/Td)
+       Viewing Angle :      70/70/40/60 (Typ.)(CR≥10) (L/R/U/D)
+   White color Chromaticity Wx:0.300; Wy:0.330
+              :
+      White Variation :     1.25/1.43 (Typ./Max.)(9 points) Luminance
+                            Variation = Maximum / Minimum
+
+
+PVI PA050XU6 Electronics Feature
+
+                Reverse Scan :              Yes (U/D, L/R)
+          Total Power Consumption :         1.12W (Typ.)
+          Time Controller (T-CON) :         Need external T-CON
+
+
+PVI PA050XU6 Backlight System
+
+   Lamp Position  Edge light type Front view positon
+         :
+    Lamp Type :   WLED
+   Lamp Amount :  3S5P  8S6P: 8 Serial, 6 Parallel
+    Lamp Shape :  Array
+   Lamp Life Time 30K(Typ.) (Hours)
+         :
+   Lamp Voltage : 11.0V (Max.)
+   Lamp Current : 100±10mA
+    Lamps Power   1.1W (Max.)
+   Consumption :
+   Interface Type Connector
+         :
+                                                         Configuration [
+                                                         Panelook Copyright
+                                                         ]<br />H:Higt
+     Backlight    Brand Model       Pin    Pins   Amount Voltage<br />N:No
+     Interface                      Pitch                connection<br
+                                                         />L:Low Voltage<br
+                                                         />A:Anode<br
+                                                         />C:Cathode
+                  JST   BHSR-02VS-1 3.5 mm 2 pins 1 pcs  BLE-2PINS-AC
+    Lamp Driver   No
+      Board :
+                                                               *  Back to Top
+
+     * [IMG]Add to Favorites
+     * [IMG]E-mail to Friend
+     * [IMG]Book Stock Alert
+     * [IMG]Book RFQ Alert
+     * [IMG]Add to Compare
+     * [IMG]North American Sales
+
+PVI PA050XU6 Signal Interface
+
+   Signal Category : Analog
+    Signal Class :   TFT Specific Analog RGB
+   Input Voltage for 3.3/3.3/5.0/17.0/-12.0V (Typ.)(VCC/VDD1/VDD2/VGH/VGL)
+        Panel :
+   Input Current for 0.1/0.6/3.2/0.1/0.1mA (Typ.)(ICC/IDD1/IDD2/IGH/IGL)
+        Panel :
+      Panel Power    22.2mW (Typ.)
+     Consumption :
+   Interface Type :  FPC
+   Signal Interface  Brand Model Pin Pitch Pins    Amount Configuration
+           :                                              Panelook inner code
+                                 0.5 mm    30 pins 1 pcs
+
+PVI PA050XU6 Packing Form
+            Amount per Box :           40 pcs
+               Box Size :              530×295×230 mm (L×W×H)
+           Box Gross Weight :          8.0 Kgs
+
+PVI PA050XU6 Specification Source
+       Language :     English
+       Version :      Ver4.0
+      Issue Date :    2008 - 10 - 31
+   Panelook Updated : 2014-05-05 00:16
+                      The above parameters are inputted by electronic
+      Disclaimer :    engineers according to the datasheet, every effort has
+                      been made to reduce errors, but we can not guarantee
+                      that the parameter is entirely correct.
+
+PVI PA050XU6 Production State
+              Customer Sample (CS) :            --
+              Mass Production (MP) :            2007,Q4
+             Late Time Order (LTB) :            --
+            Last Time Shipment (LTS) :          --
+              Production State Now :            Discontinued
+
+PVI PA050XU6 Datasheets Download
+
+     Datasheet   Version Language Issue Date File  Pages Latest        
+                                             Size
+                                             831.4              PVI PA050XU6
+    PA050XU6.pdf Ver1.0  English  2007-12-27 K     26           datasheet
+                                                                download
+                                             956.9              PVI PA050XU6
+    PA050XU6.pdf Ver4.0  English  2008-10-31 K     28    Latest datasheet
+                                                                download
+                                             888.3              PVI PA050XU6
+    PA050XU6.pdf Ver3.0  English  2008-2-26  K     26           datasheet
+                                                                download
+
+     *   Upload, get 10~30 P-Coins per datasheet!
+
+     * [IMG]Add to Favorites
+     * [IMG]E-mail to Friend
+     * [IMG]Book Stock Alert
+     * [IMG]Book RFQ Alert
+     * [IMG]Add to Compare
+     * [IMG]North American Sales
+
+  Navigation
+
+     * Basic Information
+     * Mechanical Features
+     * Optical Features
+     * Electronics Feature
+     * Backlight System
+     * Signal Interface
+     * Packing Form
+     * Specification Source
+     * Datasheets Download
+
+   Sponsors
+   ShaDow Optronics Inc.
+   Smarterglass, LLC
+   Shenzhen Aptus Technology Co. Ltd
+   AUO LCD Panel
+   ShangHai Zenyotech CO ., LTD
+
+     * Post Advertisment
+
+   [ Declaration ]
+   Panelook has terminated service contract with Suzhou Kinsoon Electronic
+   Technology Co., Ltd (Suzhou Thincell Lighting Electrical Technology Co.,
+   Ltd.) on May 18, 2015 and has removed all Kinsoon's products and stock
+   from Panelook. From now on any trade behavior between buyer and Suzhou
+   Kinsoon have no relationship with Panelook.
+
+  Model in buying List
+
+     * PA050XU6
+
+     *  Post RFQ
+
+  Panel Application
+
+     * Phone
+     * Handheld
+     * Automotive
+     * Industrial
+     * E-Board
+     * Video Wall
+     * PAD
+     * Medical
+     * PID
+     * Laptop
+     * LCD TV
+     * Monitor
+
+  Panel Type
+
+     * TFT-LCM
+     * STN Graphic
+     * CELL COG
+     * Character
+     * AM-OLED
+     * EL
+     * PM-OLED
+     * Micro
+     * EPD
+
+  Hot Panel Size
+
+     * 2.4"
+     * 2.7"
+     * 3.5"
+     * 4.0"
+     * 4.3"
+     * 5.0"
+     * 5.7"
+     * 6.0"
+     * 7.0"
+     * 7.9"
+     * 8.0"
+     * 8.4"
+     * 9.0"
+     * 9.7"
+     * 10.1"
+     * 10.4"
+     * 11.6"
+     * 12.1"
+     * 13.3"
+     * 14.0"
+     * 15.0"
+     * 15.6"
+     * 17.0"
+     * 17.3"
+     * 18.5"
+     * 19.0"
+     * 19.5"
+     * 21.5"
+     * 23"
+     * 23.6"
+     * 24"
+     * 27"
+     * 32"
+     * 40"
+     * 42"
+     * 46"
+     * 47"
+     * 48"
+     * 49"
+     * 50"
+     * 55"
+     * 60"
+     * 65"
+     * 70"
+     * 82"
+     * 83"
+     * 84"
+     * 98"
+
+     * More sizes
+
+     * PA050XU6 Overview
+     * PA050XU6 Specification
+     * PA050XU6 Stocks (262 pcs)
+     * PA050XU6 RFQs
+     * PA050XU6 Suppliers (1 items)
+     * PA050XU6 North American Sales
+
+   SELL PANEL
+           Why sell panel here
+           How to sell panel
+           VIP Seller service
+
+   BUY PANEL
+           Why buy panel here
+           How to buy panel
+           VIP Buyer service
+
+   ADVERTISING
+           Hot Advertising
+           Banner Advertising
+
+   ABOUT PANELOOK
+           Company info
+           Certifications
+           Contact Us
+
+   MEMBER SERVICE
+           TEL:+86-20-34256356
+           Click here to send message  [IMG]
+
+   Copyright ©2010~2016 Panelook Information Co., Ltd. All right reserved
+   粤ICP备11002176号
+   [IMG]
+
+   粤公网安备 44010502000096号
+
+   [IMG] [IMG] Panel Compare [0/15]
+
+                 [ Submit ]                Clear
+
+   No model selected !
+   Close Window
+
+   Click to expand

@@ -20,12 +20,14 @@ import           CLaSH.Util
 import qualified CLaSH.Sized.Internal.BitVector as CSIB
 
 -- The goal of this project is to create a easy to modify Beta
+import qualified Arith as Arith
+import Types
 
-
-alu :: BitVector 6 -> BitVector 32 -> BitVector 32 -> BitVector 32
---alu :: Unsigned 32 -> Unsigned 32 -> Unsigned 6 -> (Unsigned 32, Bit, Bit, Bit)
+alu :: BitVector 6 -> Word32 -> Word32 -> Word32
 alu fn a b =
-  case slice d5 d4 fn of
+  let afn = slice d0 d0 fn
+      Arith s z v n = Arith.arith (afn, a, b) -- a + b
+  in case slice d5 d4 fn of
     -- compares
     0 -> case slice d2 d0 fn of
       -- CMPEQ          
@@ -37,10 +39,7 @@ alu fn a b =
       _ -> 0xC0DE0001
       
     -- adder
-    1 ->  case slice d0 d0 fn of
-      0 -> a + b
-      1 -> a - b
-      _ -> 0xC0DE0002
+    1 -> s
 
     -- bool
     2 ->  case slice d3 d0 fn of
@@ -72,7 +71,7 @@ topEntity = alu
 test_alu testNum fn a b y = do
   print (testNum, if alu fn a b == y
                   then "passes"
-                  else show $ alu fn a b)
+                  else show $ ("fails", alu fn a b))
 
 alu_test :: IO ()
 alu_test = do
@@ -81,7 +80,6 @@ alu_test = do
   -- 100001 LLH //   2: fn=F0001, a=0xff00ff00, b=0xffff0000, y=0x000000ff  
   -- test_alu 2 0b100001 0xff00ff00 0xffff0000 (0x000000ff, 0, 0, 1)
 
-  return ()
   -- 100010 LLH //   3: fn=F0010, a=0xff00ff00, b=0xffff0000, y=0x0000ff00
   -- 100010 LLH    3 a=0xff00ff00, b=0xffff0000, y=0x0000ff00
   -- 100011 LLH //   4: fn=F0011, a=0xff00ff00, b=0xffff0000, y=0x0000ffff
@@ -90,6 +88,7 @@ alu_test = do
   -- 100100 LLH    5 a=0xff00ff00, b=0xffff0000, y=0x00ff0000
   -- 100101 LLH //   6: fn=F0101, a=0xff00ff00, b=0xffff0000, y=0x00ff00ff
   -- 100101 LLH    6 a=0xff00ff00, b=0xffff0000, y=0x00ff00ff
+  -- test_alu 6 0b100101 0xff00ff00 0xffff0000 0x00ff00ff
   -- 100110 LLH //   7: fn=  XOR, a=0xff00ff00, b=0xffff0000, y=0x00ffff00
   test_alu 7 0b100110 0xff00ff00 0xffff0000 0x00ffff00
   -- 100111 LLH //   8: fn=F0111, a=0xff00ff00, b=0xffff0000, y=0x00ffffff

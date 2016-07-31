@@ -1,6 +1,8 @@
 
-build: ## build
-	echo build
+build: ## build the simulation file for gtkwave
+	@ echo $(shell date)
+	iverilog -g2001 verilog/Arith/*.v -o simout
+	vvp simout
 
 test: ## test
 	echo test

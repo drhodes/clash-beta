@@ -14,11 +14,11 @@ module Compare where
 import Prelude hiding ((!!))
 import CLaSH.Prelude
 import CLaSH.Sized.Internal.BitVector
+import Types
 
 topEntity = cmp
 
-
-cmp :: BitVector 2 -> Bit -> Bit -> Bit -> BitVector 32
+cmp :: BitVector 2 -> Bit -> Bit -> Bit -> Word32
 cmp cfn z v n =
   let pad x = (0 :: BitVector 31) ++# x
   in case cfn of
@@ -76,24 +76,6 @@ cmp_test = do
   test_cmp 20 10 1 1 0 1
   -- 11 110 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLH // 21: fn=CMPLE, z=1, v=1, n=0, y=1
   test_cmp 21 11 1 1 0 1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 -- -}
