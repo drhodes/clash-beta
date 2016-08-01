@@ -25,7 +25,7 @@ cmp cfn z v n =
     0 -> 1
     1 -> pad z
     2 -> pad (n `xor` v)
-    3 -> pad $ or# z (n `xor` v)
+    3 -> pad $ z .|. (n `xor` v)
 
 test_cmp testNum cfn z v n expected = do
   print (testNum, if cmp cfn z v n == expected
