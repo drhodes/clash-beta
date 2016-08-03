@@ -11,7 +11,8 @@ import CLaSH.Prelude
 import CLaSH.Sized.Vector
 import Data.Bits
 import Types
-                                        
+import qualified Data.List as DL
+
 ctl :: (BitVector 6, Bit, Bit, Bit) -> ControlOut
 ctl (op, reset, irq, z) =
   ControlOut alufn asel bsel moe mwr pcsel ra2sel wasel wdsel werf
@@ -88,6 +89,8 @@ ctlRom op  = case op of
   where
     illop = RomOut 0b000000 0 0 0 0 0b011 0 1 0b00 1 
 
+topEntity = ctl
+
 -----------------------------------------------------------------------
 -- testing
 
@@ -101,11 +104,13 @@ ver testNum f' f name = case f' of
   (Just r) -> verify testNum name r f
   Nothing -> return () --print ("hi", name, testNum)
 
+
+
 testCtlOne testNum args@(op, reset, irq, z)
   expected@[alufn', asel', bsel', moe', mwr', pcsel', ra2sel', wasel', wdsel', werf'] =
   
   do let ControlOut alufn asel bsel moe mwr pcsel ra2sel wasel wdsel werf = ctl args
-         yap s x = putStrLn $ Prelude.concat [s, show x]
+         yap s x = putStrLn $ DL.concat [s, show x]
 
      ver testNum alufn' alufn "alufn"
      ver testNum asel' asel "asel"
@@ -122,7 +127,7 @@ testCtlOne testNum args@(op, reset, irq, z)
 testCtlAll = do
   let x = 0xdeadbeef
       f y = if y == x then Nothing else Just y
-      m xs = Prelude.map f xs
+      m xs = DL.map f xs
   
   testCtlOne 1 (0b000000, 0, 0, 0) $ m [x, x, x, x, 0b0, 0b011, x, 0b1, 0b00, 0b1] --   1: op=0b000000 ???
   testCtlOne 2 (0b000000, 0, 0, 1) $ m [x, x, x, x, 0, 0b011, x, 1, 0b00, 1] --   : op=0b000000 ???

@@ -12,14 +12,19 @@
 
 module Types where
 
-import           CLaSH.Prelude
-import           CLaSH.Sized.Internal.BitVector
+import CLaSH.Prelude
+import CLaSH.Sized.Internal.BitVector
+import qualified Prelude
+
+
+
 -- import CLaSH.Sized.Vector
 -- import qualified CLaSH.Sized.Vector as CSV
 -- import qualified CLaSH.Sized.Internal.BitVector as B
 -- import qualified Data.List as DL
 -- import CLaSH.Signal.Internal
 -- import CLaSH.Signal.Explicit
+import qualified Data.List as DL
 
 type Word32 = BitVector 32
 
@@ -44,33 +49,33 @@ data ControlOut = ControlOut { coutALUFN :: BitVector 6
                                         
 instance Show ControlOut where
   show (ControlOut alufn asel bsel moe mwr pcsel ra2sel wasel wdsel werf) =
-    Prelude.concat [ "<CTL alufn:" , show alufn
-                   , " asel:" , show asel
-                   , " bsel:" , show bsel
-                   , " moe:" , show moe
-                   , " mwr:" , show mwr
-                   , " pcsel:" , show pcsel
-                   , " ra2sel:" , show ra2sel
-                   , " wasel:" , show wasel
-                   , " wdsel:" , show wdsel
-                   , " werf:" , show werf
-                   , ">"
-                   ]
+    DL.concat [ "<CTL alufn:" , show alufn
+              , " asel:" , show asel
+              , " bsel:" , show bsel
+              , " moe:" , show moe
+              , " mwr:" , show mwr
+              , " pcsel:" , show pcsel
+              , " ra2sel:" , show ra2sel
+              , " wasel:" , show wasel
+              , " wdsel:" , show wdsel
+              , " werf:" , show werf
+              , ">"
+              ]
 
 data RomOut = RomOut (BitVector 6) Bit Bit Bit Bit (BitVector 3) Bit Bit (BitVector 2) Bit
               deriving Eq
 
 instance Show RomOut where
   show (RomOut alufn asel bsel moe mwr pcsel ra2sel wasel wdsel werf) =
-    Prelude.concat [ "<ROM alufn:" , show alufn
-                   , " asel:" , show asel
-                   , " bsel:" , show bsel
-                   , " moe:" , show moe
-                   , " mwr:" , show mwr
-                   , " pcsel:" , show pcsel
-                   , " ra2sel:" , show ra2sel
-                   , " wasel:" , show wasel
-                   , " wdsel:" , show wdsel
-                   , " werf:" , show werf
-                   , ">"
-                   ]
+    DL.concat [ "<ROM alufn:" , show alufn
+              , " asel:" , show asel
+              , " bsel:" , show bsel
+              , " moe:" , show moe
+              , " mwr:" , show mwr
+              , " pcsel:" , show pcsel
+              , " ra2sel:" , show ra2sel
+              , " wasel:" , show wasel
+              , " wdsel:" , show wdsel
+              , " werf:" , show werf
+              , ">"
+              ]
