@@ -38,19 +38,19 @@ programCounter (reset, pcsel, idata, jt) = result
       2 -> pcMux2
       3 -> 0x80000004
       4 -> 0x80000008
-
+      _ -> 0xDEADBEEF
+      
     resetMux = liftA2 _resetMux reset pcMux
     pcMux2 = liftA2 (\x y -> x ++# (slice d30 d2 y) ++# (0 :: BitVector 2)) jta jt
                     
     rawPC = register 0 resetMux
-    pcA = liftA (+4) rawPC
-    pc = liftA (0xFFFFFFF6 .&.) pcA
+    pcA = rawPC + 4
+    pc = 0xFFFFFFF6 .&. rawPC
     pcInc = let f1 :: Word32 -> Word32 -> BitVector 32
-                f1 x y = x!31 ++# (slice d30 d0 y)
-                f2 = (0xFFFFFFF6 .&.)
-            in liftA f2 (liftA2 f1 pc pcA)
+                f1 x y = 0xFFFFFFF6 .&. (x!31 ++# (slice d30 d0 y))
+            in liftA2 f1 pc pcA
 
-    boa = pcA + (liftA sxt (liftA (\x -> 4 * ((0 :: BitVector 16) ++# x)) idata))
+    boa = pcA + (liftA sxt (liftA (\x -> (shiftL ((0 :: BitVector 16) ++# x) 2)) idata))
     pcOffset = liftA2 (\x y -> (x!31) ++# (slice d30 d0 y)) pc boa
     jta = liftA2 _jta pc jt
 
@@ -58,12 +58,16 @@ _jta pc jt = if pc!31 == 1
              then jt!31
              else 0
 
-_resetMux reset pcMux = if reset == 11
+_resetMux reset pcMux = if reset == 1
                         then 0x80000000
                         else pcMux
 
 sxt s = Shift.shftRA (shiftL s 16) 16
-       
+
+
+
+
+
 {-
 
 1 011 1111111111111111 00000000000000000000000000000000 HLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL HLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLL HLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL //   1: reset, PC==0x80000000
