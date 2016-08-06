@@ -12,8 +12,8 @@
 
 module Types where
 
-import CLaSH.Prelude
-import CLaSH.Sized.Internal.BitVector
+import           CLaSH.Prelude
+import           CLaSH.Sized.Internal.BitVector
 import qualified Prelude
 
 
@@ -25,7 +25,8 @@ import qualified Prelude
 -- import CLaSH.Signal.Internal
 -- import CLaSH.Signal.Explicit
 import qualified Data.List as DL
-
+import           Text.Printf
+  
 type Word32 = BitVector 32
 
 data Arith = Arith { arithSum :: Word32
@@ -79,3 +80,12 @@ instance Show RomOut where
               , " werf:" , show werf
               , ">"
               ]
+
+data ProgramCounter = ProgramCounter { pcPC :: Word32
+                                     , pcInc :: Word32
+                                     , pcOffset :: Word32
+                                     } deriving Eq
+
+instance Show ProgramCounter where
+    show (ProgramCounter x y z) = let f n = printf "0x%08x" (fromIntegral n :: Integer)
+                                  in DL.concat ["<ProgramCounter ", f x, " ", f y, " ", f z, ">"]
