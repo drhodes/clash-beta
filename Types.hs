@@ -1,3 +1,5 @@
+{-# LANGUAGE FlexibleInstances #-}
+{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE BinaryLiterals        #-}
 {-# LANGUAGE DataKinds             #-}
 {-# LANGUAGE DeriveDataTypeable    #-}
@@ -9,14 +11,14 @@
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE UndecidableInstances  #-}
+{-# LANGUAGE DeriveAnyClass        #-}
 
 module Types where
 
 import           CLaSH.Prelude
 import           CLaSH.Sized.Internal.BitVector
 import qualified Prelude
-
-
+import           Control.Monad.State
 
 -- import CLaSH.Sized.Vector
 -- import qualified CLaSH.Sized.Vector as CSV
@@ -81,11 +83,23 @@ instance Show RomOut where
               , ">"
               ]
 
-data ProgramCounter = ProgramCounter { pcPC :: Word32
-                                     , pcInc :: Word32
-                                     , pcOffset :: Word32
-                                     } deriving Eq
+-- data ProgramCounter = ProgramCounter { pcPC :: Word32
+--                                      , pcInc :: Word32
+--                                      , pcOffset :: Word32
+--                                      } deriving (Eq, Lift)
+-- type ProgramCounter = (Word32, Word32, Word32)
 
-instance Show ProgramCounter where
-    show (ProgramCounter x y z) = let f n = printf "0x%08x" (fromIntegral n :: Integer)
-                                  in DL.concat ["<ProgramCounter ", f x, " ", f y, " ", f z, ">"]
+
+-- instance Show ProgramCounter where
+--     show (x, y, z) = let f n = printf "0x%08x" (fromIntegral n :: Integer)
+--                      in DL.concat ["<PC ", f x, " ", f y, " ", f z, ">"]
+
+type PcRegister = Word32
+
+
+
+asStateM :: (i -> State s o) -> s -> (Signal i -> Signal o)
+asStateM f i = mealy g i
+  where
+    g s x = let (o,s') = runState (f x) s
+            in  (s',o)
