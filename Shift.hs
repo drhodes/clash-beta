@@ -20,6 +20,9 @@ shftRA xs n = let base = if msb xs == 1 then 0xFFFFFFFF else 0x00000000 :: Word3
                   mask = shiftL base (32 - fromIntegral n) 
               in shiftR xs (fromIntegral n) .|. mask
 
+
+
+
 testOneShift testNum (a, b, fn) expected = do
   let result = shft (a, b, fn)
   if result == expected
