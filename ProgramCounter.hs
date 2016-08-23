@@ -40,7 +40,6 @@ trig msg x = if debug' == True
              then trace msg x
              else x
 
-
 programCounter :: (Bit, BitVector 3, BitVector 16, Word32) -> State PcRegister (Word32, Word32, Word32)
 programCounter (reset, pcsel, idata, jt) = do
   rawPC <- liftM (tr "rawPC") get
@@ -56,7 +55,7 @@ programCounter (reset, pcsel, idata, jt) = do
 
       resetMux = tr "resetMux" $ if reset == 1 then 0x80000000 else pcMux
       pcA      = tr "pcA"      $ rawPC + 4
-      pc       = tr "pc"       $ slice d31 d2 rawPC ++# twoZeroBits
+      pc       = tr "pc"       $ (slice d31 d2 rawPC ++# twoZeroBits)
       jta      = tr "jta"      $ if pc!31 == 1 then jt!31 else 0
       pcMux2   = tr "pcMux2"   $ jta   ++# slice d30 d2 jt  ++# twoZeroBits
       pcInc    = tr "pcInc"    $ pc!31 ++# slice d30 d2 pcA ++# twoZeroBits
@@ -77,7 +76,6 @@ programCounterS = asStateM programCounter 0x80000000
 
 zxcv :: Bit -> Bit
 zxcv x = complement x
-
 
 -----------------------------------------------------------------------------
 -- Haskell Testing
@@ -230,7 +228,7 @@ manualInspect = DL.zip4 [1..] x y z
         y = DL.map nice3 results
         z = DL.map nice3 testOutputH  
 
-comments = [ "this comment doesn't exist"
+comments = [ "this is a null comment, tests start at 1 not 0, and this is at 0 :)"
            , "reset, PC==0x80000000"
            , "reset, PC==0x80000000"
            , "reset, PC==0x80000000"

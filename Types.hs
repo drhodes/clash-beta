@@ -20,12 +20,6 @@ import           CLaSH.Sized.Internal.BitVector
 import qualified Prelude
 import           Control.Monad.State
 
--- import CLaSH.Sized.Vector
--- import qualified CLaSH.Sized.Vector as CSV
--- import qualified CLaSH.Sized.Internal.BitVector as B
--- import qualified Data.List as DL
--- import CLaSH.Signal.Internal
--- import CLaSH.Signal.Explicit
 import qualified Data.List as DL
 import           Text.Printf
   
@@ -36,7 +30,6 @@ data Arith = Arith { arithSum :: Word32
                    , arithV :: Bit
                    , arithN :: Bit
                    } deriving (Show, Eq)
-
 
 data ControlOut = ControlOut { coutALUFN :: BitVector 6
                              , coutASel :: Bit
@@ -82,17 +75,6 @@ instance Show RomOut where
               , " werf:" , show werf
               , ">"
               ]
-
--- data ProgramCounter = ProgramCounter { pcPC :: Word32
---                                      , pcInc :: Word32
---                                      , pcOffset :: Word32
---                                      } deriving (Eq, Lift)
--- type ProgramCounter = (Word32, Word32, Word32)
-
-
--- instance Show ProgramCounter where
---     show (x, y, z) = let f n = printf "0x%08x" (fromIntegral n :: Integer)
---                      in DL.concat ["<PC ", f x, " ", f y, " ", f z, ">"]
 
 type PcRegister = Word32
 
